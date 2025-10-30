@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADI Society</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #c8cfbf;
+            color: #333;
+        }
+
+        /* ---------- Navbar ---------- */
+        nav {
+            background-color: #f1f1f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: -10px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            position: relative;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #0c0c0c;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: #f7b6c5;
+        }
+
+        .book-btn {
+            background-color: #e72626;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+
+        .book-btn:hover {
+            background-color: #f7b6c5;
+            color: #b6193e;
+        }
+
+        /* ---------- Mobile Toggle ---------- */
+        .toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 22px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 2000;
+        }
+
+        .bar {
+            height: 3px;
+            width: 100%;
+            background-color: #111;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle.active .bar:nth-child(1) {
+            transform: rotate(45deg) translateY(8px);
+        }
+
+        .toggle.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .toggle.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translateY(-8px);
+        }
+
+        @media (max-width: 900px) {
+            .toggle {
+                display: flex;
+            }
+
+            .menu {
+                display: none;
+                flex-direction: column;
+                background-color: #dacfd1;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                padding: 20px 0;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .menu a {
+                font-size: 16px;
+                padding: 8px 0;
+            }
+        }
+
+        /* ---------- Home Section ---------- */
+        section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .home-content {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .home-content h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .home-content p {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .home-content button {
+            background-color: #eff1eb;
+            color: #121311;
+            border: none;
+            padding: 12px 27px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .home-content button:hover {
+            background-color: #756ad1;
+            color: #000;
+        }
+
+        .home img {
+            width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ---------- About Section ---------- */
+        .about-section {
+            padding: 80px 10%;
+            background-color: #f8faf7;
+            color: #0b0b0b;
+        }
+
+        .about-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .about-section h2 span {
+            color: #b6193e;
+        }
+
+        .about-section p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .about-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .about-card {
+            background: #bfeede;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px 20px;
+            transition: 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-card h3 {
+            color: #0b3b1e;
+            margin: 15px 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .about-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .about-card .icon {
+            font-size: 2rem;
+            background: #b3ff6b;
+            color: #0b3b1e;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ---------- Services Section ---------- */
+        .services-section {
+            background-color: #ffffff;
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .services-section h2 span {
+            color: #b6193e;
+        }
+
+        .services-section p {
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+
+        .service-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 35px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card .icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card:nth-child(1) .icon {
+            color: #7ebc89;
+        }
+
+        .service-card:nth-child(2) .icon {
+            color: #e28743;
+        }
+
+        .service-card:nth-child(3) .icon {
+            color: #d36b6b;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* ---------- Projects Section ---------- */
+        #project {
+            background: #fafafa;
+            padding: 80px 10%;
+        }
+
+        #project h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #222;
+            text-align: center;
+        }
+
+        #project h2 span {
+            color: #b6193e;
+        }
+
+        #project p {
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .project-boxes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 18px 20px;
+        }
+
+        .project-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .project-content p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .project-meta {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .learn-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #f7b6c5;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .learn-btn:hover {
+            background: #b6193e;
+            color: #fff;
+        }
+
+        @media (max-width: 1200px) {
+            .project-boxes {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .project-boxes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .project-boxes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* ---------- Impact Section ---------- */
+.impact-section {
+  background: linear-gradient(to right, #0d2b45, #203a43, #2c5364);
+  color: #fff;
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.impact-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.impact-section h2 span {
+  color: #f7b6c5;
+}
+
+.impact-section p {
+  font-size: 1.1rem;
+  color: #d0d0d0;
+  margin-bottom: 50px;
+}
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.impact-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 25px;
+  transition: 0.3s ease;
+}
+
+.impact-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.impact-card h3 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #ffe066;
+}
+
+.impact-card:nth-child(2) h3 {
+  color: #4cd964;
+}
+
+.impact-card:nth-child(3) h3 {
+  color: #ff6b6b;
+}
+
+.impact-card:nth-child(4) h3 {
+  color: #1dd1a1;
+}
+
+.impact-card p {
+  font-size: 1rem;
+  color: #e0e0e0;
+}
+
+@media (max-width: 900px) {
+  .impact-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .impact-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- Testimonials Section ---------- */
+.testimonials-section {
+  background-color: #ffffff;
+  text-align: center;
+  padding: 80px 10%;
+}
+
+.testimonials-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.testimonials-section h2 span {
+  color: #b6193e;
+}
+
+.testimonials-section p {
+  color: #555;
+  max-width: 800px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+.testimonial-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.testimonial-card {
+  background: #f9f9f9;
+  border-radius: 15px;
+  padding: 30px 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+  text-align: left;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stars {
+  color: #ffb400;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.testimonial-card p {
+  color: #333;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  font-size: 2rem;
+  background: #e1f5f2;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.person h4 {
+  margin: 0;
+  color: #0b3b1e;
+  font-size: 1rem;
+}
+
+.person span {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .testimonial-boxes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonial-boxes {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- Newsletter Section ---------- */
+.newsletter-section {
+  background: linear-gradient(135deg, #dfe9f3, #ffffff);
+  text-align: center;
+  padding: 80px 10%;
+  border-top: 1px solid #eee;
+}
+
+.newsletter-section h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.newsletter-section h2 span {
+  color: #b6193e;
+}
+
+.newsletter-section p {
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input {
+  width: 350px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.newsletter-form input:focus {
+  border-color: #b6193e;
+  box-shadow: 0 0 8px rgba(182, 25, 62, 0.2);
+}
+
+.newsletter-form button {
+  background: linear-gradient(135deg, #756ad1, #f7b6c5);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #b6193e, #f48fb1);
+}
+
+@media (max-width: 600px) {
+  .newsletter-form input {
+    width: 100%;
+  }
+}
+
+
+
+    
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <img src="images/logo_htsqoo.jpg" alt="advancement" width="80">
+        </div>
+
+        <button class="toggle" id="but">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div class="menu" id="menu">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#project">Project</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#volunteer">Volunteer</a>
+            <a href="#contact">Contact</a>
+            <a href="#" class="book-btn">Donate</a>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <div class="home-content">
+            <h2>Transform Lives Through Quality Education</h2>
+            <p>ADI Society is dedicated to providing quality education and skill development to underprivileged
+                children, creating opportunities for a brighter future.</p>
+            <button>Make a Donation →</button>
+            <button>Become a Volunteer</button>
+        </div>
+        <img src="images/home.jpg" alt="advancement">
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <h2>About <span>ADI Society</span></h2>
+        <p>Empowering underprivileged children and communities through quality education, skill development, and social
+            awareness programs across Madhya Pradesh.</p>
+
+        <div class="about-boxes">
+            <div class="about-card">
+                <div class="icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To provide quality education, skill development, and comprehensive support to underprivileged
+                    children and communities, enabling them to build better futures.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="icon">👁️</div>
+                <h3>Our Vision</h3>
+                <p>A society where every child has access to quality education, healthcare, and opportunities to thrive
+                    and reach their full potential.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="icon">❤️</div>
+                <h3>Our Values</h3>
+                <p>Compassion, integrity, social responsibility, and commitment to sustainable community development
+                    guide everything we do.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <h2>Our <span>Services & Programs</span></h2>
+        <p>We offer comprehensive programs and initiatives to support education, health, and community development
+            across Madhya Pradesh.</p>
+
+        <div class="service-boxes">
+            <div class="service-card">
+                <div class="icon">📘</div>
+                <h3>Quality Education</h3>
+                <p>Comprehensive classroom education and computer lab training for underprivileged children to promote
+                    holistic learning and growth.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🧰</div>
+                <h3>Skill Development</h3>
+                <p>Vocational training and skill-building programs designed for career advancement and sustainable
+                    employment opportunities.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">💗</div>
+                <h3>Health Camps</h3>
+                <p>Regular health camps and medical awareness programs to ensure community wellness and improve quality
+                    of life.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">👥</div>
+                <h3>Women Empowerment</h3>
+                <p>Programs focused on empowering women through education and economic opportunities.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🌎</div>
+                <h3>Social Awareness</h3>
+                <p>Seminars, cultural programs, and awareness campaigns for community development.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🍃</div>
+                <h3>Environmental Program</h3>
+                <p>Tree plantation, water conservation, and environmental awareness initiatives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="project">
+        <h2> <span> Making Impact Through Active Programs</span></h2>
+        <p>Discover our ongoing initiatives designed to transform lives and create lasting change across Madhya Pradesh.
+        </p>
+
+        <div class="project-boxes">
+            <div class="project-card">
+                <img src="images/health.jpg" alt="Health Camp">
+                <div class="project-content">
+                    <h3>Health Camp Program</h3>
+                    <p>Regular medical awareness and health camps organized by ULTRA SOFT Institute.</p>
+                    <div class="project-meta">
+                        <span>📅 27 April 2018 & Ongoing</span>
+                        <span>📍 Obedullaganj, District Raisen (MP)</span>
+                        <span>👥 500+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/skill.jpg" alt="Skill Training">
+                <div class="project-content">
+                    <h3>Skill Training Program</h3>
+                    <p>Comprehensive vocational training to help youth become self-reliant.</p>
+                    <div class="project-meta">
+                        <span>📅 Monthly Batches</span>
+                        <span>📍 ULTRA SOFT Institute, Obedullaganj</span>
+                        <span>👥 300+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/agriculture.jpg" alt="Agriculture Support">
+                <div class="project-content">
+                    <h3>Agriculture Support</h3>
+                    <p>Tree plantation & awareness initiatives for sustainable agriculture.</p>
+                    <div class="project-meta">
+                        <span>📅 4 Aug 2016 – 2024–25</span>
+                        <span>📍 Raisen District (MP)</span>
+                        <span>👥 400+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/uniform.jpg" alt="Uniform Distribution">
+                <div class="project-content">
+                    <h3>Uniform Distribution Program</h3>
+                    <p>Providing uniforms & educational materials to underprivileged students.</p>
+                    <div class="project-meta">
+                        <span>📅 Ongoing</span>
+                        <span>📍 Obedullaganj, District Raisen (MP)</span>
+                        <span>👥 250+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/village.jpg" alt="Uniform Distribution">
+                <div class="project-content">
+                    <h3>Village Development initiative</h3>
+                    <p>Comprehensive development programs in villages Muchhail and Mahujageer focusing on farmer support
+                        and community welfare.</p>
+                    <div class="project-meta">
+                        <span>📅 Ongoing</span>
+                        <span>📍 Obedullaganj, District Raisen (MP)</span>
+                        <span>👥 600+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/international.jpg" alt="Uniform Distribution">
+                <div class="project-content">
+                    <h3>International Conference</h3>
+                    <p>International conferences and seminars for knowledge sharing and professional development.</p>
+                    <div class="project-meta">
+                        <span>📅 Ongoing</span>
+                        <span>📍 Obedullaganj, District Raisen (MP)</span>
+                        <span>👥 200+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/women.jpg" alt="Uniform Distribution">
+                <div class="project-content">
+                    <h3>Women's Day Celebration</h3>
+                    <p>Annual celebration promoting women empowerment, education, and awareness about women's rights and
+                        opportunities.</p>
+                    <div class="project-meta">
+                        <span>📅 Ongoing</span>
+                        <span>📍 Obedullaganj, District Raisen (MP)</span>
+                        <span>👥 350+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/kavi.jpg" alt="Uniform Distribution">
+                <div class="project-content">
+                    <h3>Kavi Sammelan 2022-23</h3>
+                    <p>Cultural program celebrating poetry, literature, and artistic expression to promote cultural
+                        awareness among youth.</p>
+                    <div class="project-meta">
+                        <span>📅 Ongoing</span>
+                        <span>📍 Obedullaganj, District Raisen (MP)</span>
+                        <span>👥 300+ Reached</span>
+                    </div>
+                    <a href="#" class="learn-btn">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+<section id="impact" class="impact-section">
+  <h2>Our <span>Impact</span></h2>
+  <p>
+    Together, we're making a real difference in the lives of underprivileged children.
+  </p>
+
+  <div class="impact-stats">
+    <div class="impact-card">
+      <h3 class="count" data-target="1000">1,000+</h3>
+      <p>Children Helped</p>
+    </div>
+
+    <div class="impact-card">
+      <h3 class="count" data-target="150">150+</h3>
+      <p>Active Volunteers</p>
+    </div>
+
+    <div class="impact-card">
+      <h3 class="count" data-target="10">10+</h3>
+      <p>Projects Running</p>
+    </div>
+
+    <div class="impact-card">
+      <h3 class="count" data-target="500000">₹5L+</h3>
+      <p>Funds Raised</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="testimonials-section">
+  <h2>What <span>People Say</span></h2>
+  <p>Hear from students, volunteers, and donors about their experiences with ADI Society.</p>
+
+  <div class="testimonial-boxes">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"ADI Society changed my life. The education and support I received helped me pursue my dreams."</p>
+      <div class="person">
+        <div class="avatar">👩‍🎓</div>
+        <div>
+          <h4>Priya Sharma</h4>
+          <span>Student</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Being part of ADI Society has been incredibly rewarding. I love making a difference in children's lives."</p>
+      <div class="person">
+        <div class="avatar">🧑‍🤝‍🧑</div>
+        <div>
+          <h4>Rajesh Kumar</h4>
+          <span>Volunteer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"I'm impressed by the transparency and impact of ADI Society. My donations are truly making a difference."</p>
+      <div class="person">
+        <div class="avatar">👩‍💼</div>
+        <div>
+          <h4>Anjali Patel</h4>
+          <span>Donor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter" class="newsletter-section">
+  <h2>Subscribe to <span>Our Newsletter</span></h2>
+  <p>Get updates about our latest projects, events, and ways you can help make a difference.</p>
+
+  <form class="newsletter-form" onsubmit="return false;">
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe →</button>
+  </form>
+</section>
+
+    <script>
+        const but = document.getElementById('but');
+        const menu = document.getElementById('menu');
+        but.addEventListener('click', () => {
+            menu.classList.toggle('active');
+            but.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
